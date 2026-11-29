@@ -335,3 +335,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 竞技场出生点改为玩家在平台上用两个铁块标记的位置。
 
 **English:** The arena spawn point now uses the two iron blocks you placed on the platform.
+
+
+## 1.7.9
+
+修复竞技场模板缺少 `size` 字段导致平台不生成的问题。
+
+**English:** Fixed the arena template missing its `size` field, which prevented the platform from generating.
