@@ -363,3 +363,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 补齐竞技场模板中剑柄顶部（Y=-32/-31）的方块，剑柄不再断裂。
 
 **English:** Added the missing top part of the sword hilts (Y=-32/-31) to the arena template.
+
+
+## 1.8.0 竞技场玩法
+
+高空竞技场现在有完整的抽签流程：入场锁定 3 秒 → 随机抽「寻物挑战」或「生物对决」。寻物会在平台内随机生成目标物品或方块，30 秒内找到即可免罚；生物对决会在西墙侧刷一波敌对生物（排除监守者、凋灵等超模生物，僵尸/骷髅戴皮革帽防白天燃烧），60 秒内清场，胜利额外获得 1~3 个绿宝石。出界第一次拉回警告，第二次起扣血并拉回。
+
+**English:** The sky arena now has a proper draw: 3-second lock, then either a 30-second item/block hunt or a 60-second mob battle. Leaving the platform is pulled back with a warning; repeat offenders take damage.

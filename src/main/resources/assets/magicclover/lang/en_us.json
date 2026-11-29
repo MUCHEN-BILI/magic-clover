@@ -127,5 +127,18 @@
   "msg.magicclover.withered.arena.win": "§a[Withered Clover] §fYou escaped unharmed",
   "msg.magicclover.withered.arena.lose": "§c[Withered Clover] §fChallenge failed: §7weakness for 30 seconds, back you go",
   "msg.magicclover.withered.arena.paused": "§7Your %s negative effects are paused during the arena (restored afterwards)",
-  "msg.magicclover.withered.arena.restored": "§7Negative effects paused during the last arena have been restored"
+  "msg.magicclover.withered.arena.restored": "§7Negative effects paused during the last arena have been restored",
+  "msg.magicclover.withered.arena.intro.title": "DESTINY DRAW",
+  "msg.magicclover.withered.arena.intro.subtitle": "Your challenge is about to be decided...",
+  "msg.magicclover.withered.arena.hunt.title": "ITEM HUNT",
+  "msg.magicclover.withered.arena.hunt.subtitle": "Find the target on the platform (30s)",
+  "msg.magicclover.withered.arena.mob.title": "MOB BATTLE",
+  "msg.magicclover.withered.arena.mob.subtitle": "Defeat every enemy (60s)",
+  "msg.magicclover.withered.arena.mob.opponent": "Opponent: %s x%s",
+  "msg.magicclover.withered.arena.hunt.find_item": "§e[Arena] §fThe target is an item. Search for it.",
+  "msg.magicclover.withered.arena.hunt.find_block": "§e[Arena] §fThe target is a block. Search for it.",
+  "msg.magicclover.withered.arena.oob.warn": "§e[Arena] §fStay inside! Next time you leave, you take damage.",
+  "msg.magicclover.withered.arena.oob.damage": "§c[Arena] §fOut of bounds: lost %s hearts",
+  "msg.magicclover.withered.arena.win.hunt": "§a[Arena] §fTarget found. No penalty.",
+  "msg.magicclover.withered.arena.win.mob": "§a[Arena] §fEnemies cleared. Got %s emeralds."
 }

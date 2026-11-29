@@ -127,5 +127,18 @@
   "msg.magicclover.withered.arena.win": "§a[枯叶草] §f侥幸逃过一劫——什么都没损失",
   "msg.magicclover.withered.arena.lose": "§c[枯叶草] §f挑战失败：§7短暂虚弱 30 秒，已送你回原地",
   "msg.magicclover.withered.arena.paused": "§7竞技场期间，你的 %s 个负面效果已暂时收起（结束后原样归还）",
-  "msg.magicclover.withered.arena.restored": "§7上次竞技场暂存的负面效果已恢复"
+  "msg.magicclover.withered.arena.restored": "§7上次竞技场暂存的负面效果已恢复",
+  "msg.magicclover.withered.arena.intro.title": "命 运 抽 选",
+  "msg.magicclover.withered.arena.intro.subtitle": "即将决定你的挑战…",
+  "msg.magicclover.withered.arena.hunt.title": "寻 物 挑 战",
+  "msg.magicclover.withered.arena.hunt.subtitle": "在平台里找到目标（30 秒）",
+  "msg.magicclover.withered.arena.mob.title": "生 物 对 决",
+  "msg.magicclover.withered.arena.mob.subtitle": "击败所有敌人（60 秒）",
+  "msg.magicclover.withered.arena.mob.opponent": "对手：%s ×%s",
+  "msg.magicclover.withered.arena.hunt.find_item": "§e[竞技场] §f目标是一件物品，找找看",
+  "msg.magicclover.withered.arena.hunt.find_block": "§e[竞技场] §f目标是一个方块，找找看",
+  "msg.magicclover.withered.arena.oob.warn": "§e[竞技场] §f别出去！再出界就要扣血了",
+  "msg.magicclover.withered.arena.oob.damage": "§c[竞技场] §f出界惩罚：失去 %s 颗心",
+  "msg.magicclover.withered.arena.win.hunt": "§a[竞技场] §f找到了目标，免罚",
+  "msg.magicclover.withered.arena.win.mob": "§a[竞技场] §f敌人清空，获得 %s 个绿宝石"
 }
