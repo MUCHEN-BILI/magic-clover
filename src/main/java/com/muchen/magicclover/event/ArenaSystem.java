@@ -75,6 +75,8 @@ public final class ArenaSystem {
 		StructureTemplate template = level.getStructureManager()
 				.getOrCreate(Identifier.fromNamespaceAndPath("magicclover", "withered_arena"));
 		Vec3i size = template.getSize();
+		com.muchen.magicclover.MagicCloverMod.LOGGER.info(
+				"[Arena] template size={}x{}x{}", size.getX(), size.getY(), size.getZ());
 
 		BlockPos home = player.blockPosition();
 		int baseX = home.getX() - size.getX() / 2;
@@ -91,8 +93,10 @@ public final class ArenaSystem {
 		if (origin == null) return false;
 
 		// 放置模板：pivot 用模板原点，方块坐标原样对到 origin
-		template.placeInWorld(level, origin, BlockPos.ZERO, new StructurePlaceSettings(),
+		boolean placedOk = template.placeInWorld(level, origin, origin, new StructurePlaceSettings(),
 				level.getRandom(), 2);
+		com.muchen.magicclover.MagicCloverMod.LOGGER.info(
+				"[Arena] placeInWorld={} origin={} spawnY={}", placedOk, origin, origin.getY() + 1);
 
 		// 记录模板放下的所有非空气方块，结束时逐格清除
 		List<BlockPos> placed = new ArrayList<>();
@@ -170,6 +174,9 @@ public final class ArenaSystem {
 				continue;
 			}
 			if (now >= s.deadline() || player.getY() < s.origin().getY() - 12) {
+			com.muchen.magicclover.MagicCloverMod.LOGGER.info(
+					"[Arena] fail-check now={} deadline={} playerY={} originY={}",
+					now, s.deadline(), player.getY(), s.origin().getY());
 				cleanup(s, false, player);
 				it.remove();
 				continue;

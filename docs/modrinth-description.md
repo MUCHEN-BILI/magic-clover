@@ -342,3 +342,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 修复竞技场模板缺少 `size` 字段导致平台不生成的问题。
 
 **English:** Fixed the arena template missing its `size` field, which prevented the platform from generating.
+
+
+## 1.7.10
+
+修正竞技场结构模板的 NBT 字段类型（size / pos 必须是整数列表），平台现在能正常生成。
+
+**English:** Fixed structure template tag types (size and pos must be int lists), so the arena platform now generates correctly.
