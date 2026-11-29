@@ -3,6 +3,7 @@ package com.muchen.magicclover.event;
 import com.muchen.magicclover.util.Msg;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -41,9 +42,11 @@ public final class ArenaSystem {
 
 	private record Session(ServerLevel level, UUID playerId, BlockPos home, BlockPos origin,
 						   BlockPos goal, List<BlockPos> placed, ItemEntity marker,
-						   long deadline) {}
+						   long deadline, List<MobEffectInstance> suspended) {}
 
 	private static final Map<UUID, Session> SESSIONS = new ConcurrentHashMap<>();
+	/** 比赛中掉线时，暂存的负面效果先记账，下次上线再归还。 */
+	private static final Map<UUID, List<MobEffectInstance>> PENDING_RESTORE = new ConcurrentHashMap<>();
 	private static boolean registered;
 
 	public static void register() {
@@ -51,6 +54,14 @@ public final class ArenaSystem {
 		registered = true;
 		ServerTickEvents.END_WORLD_TICK.register(ArenaSystem::tick);
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> clearAll());
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+			UUID id = handler.getPlayer().getUUID();
+			List<MobEffectInstance> pending = PENDING_RESTORE.remove(id);
+			if (pending != null) {
+				restoreEffects(handler.getPlayer(), pending);
+				Msg.send(handler.getPlayer(), Component.translatable("msg.magicclover.withered.arena.restored"));
+			}
+		});
 	}
 
 	/** 尝试开启竞技场；找不到空位或玩家已在比赛中则返回 false。 */
@@ -81,13 +92,18 @@ public final class ArenaSystem {
 		level.addFreshEntity(marker);
 		EventMarkers.mark(marker, SECONDS);
 
+		List<MobEffectInstance> suspended = suspendDebuffs(player);
+
 		long deadline = level.getGameTime() + SECONDS * 20L;
 		SESSIONS.put(player.getUUID(),
-				new Session(level, player.getUUID(), home, origin, goal, placed, marker, deadline));
+				new Session(level, player.getUUID(), home, origin, goal, placed, marker, deadline, suspended));
 
 		player.teleportTo(level, origin.getX() + 0.5, origin.getY() + 1.05, origin.getZ() + 0.5,
 				NO_RELATIVE, player.getYRot(), player.getXRot(), false);
 		Msg.send(player, Component.translatable("msg.magicclover.withered.arena.start", SECONDS));
+		if (!suspended.isEmpty()) {
+			Msg.send(player, Component.translatable("msg.magicclover.withered.arena.paused", suspended.size()));
+		}
 		return true;
 	}
 
@@ -185,12 +201,36 @@ public final class ArenaSystem {
 			BlockPos safe = findSafeReturn(s.level(), s.home());
 			player.teleportTo(s.level(), safe.getX() + 0.5, safe.getY() + 1.05, safe.getZ() + 0.5,
 					NO_RELATIVE, player.getYRot(), player.getXRot(), false);
+			restoreEffects(player, s.suspended());
 			if (won) {
 				Msg.send(player, Component.translatable("msg.magicclover.withered.arena.win"));
 			} else {
-				player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30 * 20, 0));
+				MobEffectInstance existing = player.getEffect(MobEffects.WEAKNESS);
+				if (existing == null || existing.getDuration() < 30 * 20) {
+					player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 30 * 20, 0));
+				}
 				Msg.send(player, Component.translatable("msg.magicclover.withered.arena.lose"));
 			}
+		} else if (!s.suspended().isEmpty()) {
+			PENDING_RESTORE.put(s.playerId(), List.copyOf(s.suspended()));
+		}
+	}
+
+	/** 摘掉并复制所有负面效果（含剩余时长），正面效果不动。 */
+	private static List<MobEffectInstance> suspendDebuffs(ServerPlayer player) {
+		List<MobEffectInstance> saved = new ArrayList<>();
+		for (MobEffectInstance effect : new ArrayList<>(player.getActiveEffects())) {
+			if (effect.getEffect().value().isBeneficial()) continue;
+			saved.add(new MobEffectInstance(effect));
+			player.removeEffect(effect.getEffect());
+		}
+		return saved;
+	}
+
+	/** 按暂停前的剩余时长归还效果。 */
+	private static void restoreEffects(ServerPlayer player, List<MobEffectInstance> effects) {
+		for (MobEffectInstance effect : effects) {
+			player.addEffect(new MobEffectInstance(effect));
 		}
 	}
 

@@ -314,3 +314,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 枯叶幸运草已加入模组创造模式物品栏。
 
 **English:** Withered clover added to the mod's creative tab.
+
+
+## 1.7.6 竞技场公平性
+
+进入高空竞技场时会**暂存所有负面效果**（含剩余时长），正面的 buff 保留；结束时原样归还。避免带着缓慢/失明进场导致必输。比赛中掉线也会在下次上线时归还。
+
+**English:** Negative effects are paused (with remaining duration preserved) when entering the sky arena and restored on exit, so you cannot enter with slowness/blindness and be doomed from the start.
