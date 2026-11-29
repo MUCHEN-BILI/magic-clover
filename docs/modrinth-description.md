@@ -356,3 +356,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 修正调色板位打包解码，竞技场模板不再错位/缺墙。
 
 **English:** Fixed palette bit-packing decode; the arena template no longer has shifted or missing blocks.
+
+
+## 1.7.12
+
+补齐竞技场模板中剑柄顶部（Y=-32/-31）的方块，剑柄不再断裂。
+
+**English:** Added the missing top part of the sword hilts (Y=-32/-31) to the arena template.
