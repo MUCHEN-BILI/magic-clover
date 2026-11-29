@@ -328,3 +328,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 高空竞技场现在使用玩家设计的 43×45 石英平台模板（含围栏、灯带、终点结构），替代原先的简易石砖平台。
 
 **English:** The sky arena now uses a player-designed 43x45 quartz platform template instead of the original simple stone platform.
+
+
+## 1.7.8
+
+竞技场出生点改为玩家在平台上用两个铁块标记的位置。
+
+**English:** The arena spawn point now uses the two iron blocks you placed on the platform.
