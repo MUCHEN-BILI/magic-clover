@@ -321,3 +321,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 进入高空竞技场时会**暂存所有负面效果**（含剩余时长），正面的 buff 保留；结束时原样归还。避免带着缓慢/失明进场导致必输。比赛中掉线也会在下次上线时归还。
 
 **English:** Negative effects are paused (with remaining duration preserved) when entering the sky arena and restored on exit, so you cannot enter with slowness/blindness and be doomed from the start.
+
+
+## 1.7.7 竞技场外观升级
+
+高空竞技场现在使用玩家设计的 43×45 石英平台模板（含围栏、灯带、终点结构），替代原先的简易石砖平台。
+
+**English:** The sky arena now uses a player-designed 43x45 quartz platform template instead of the original simple stone platform.

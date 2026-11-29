@@ -5,8 +5,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,6 +18,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -68,22 +72,41 @@ public final class ArenaSystem {
 	public static boolean tryStart(ServerLevel level, ServerPlayer player) {
 		if (SESSIONS.containsKey(player.getUUID())) return false;
 
+		StructureTemplate template = level.getStructureManager()
+				.getOrCreate(Identifier.fromNamespaceAndPath("magicclover", "withered_arena"));
+		Vec3i size = template.getSize();
+
 		BlockPos home = player.blockPosition();
+		int baseX = home.getX() - size.getX() / 2;
+		int baseZ = home.getZ() - size.getZ() / 2;
 		int[][] offsets = {{0,0},{24,0},{-24,0},{0,24},{0,-24},{48,0},{-48,0},{0,48},{0,-48}};
 		BlockPos origin = null;
 		for (int[] off : offsets) {
-			int cx = (home.getX() + off[0]) >> 4;
-			int cz = (home.getZ() + off[1]) >> 4;
+			int cx = (baseX + off[0]) >> 4;
+			int cz = (baseZ + off[1]) >> 4;
 			if (!level.hasChunk(cx, cz)) continue;
-			origin = findSpace(level, home.getX() + off[0], home.getZ() + off[1], home.getY());
+			origin = findSpace(level, baseX + off[0], baseZ + off[1], home.getY(), size);
 			if (origin != null) break;
 		}
 		if (origin == null) return false;
 
-		List<BlockPos> placed = new ArrayList<>();
-		buildPlatform(level, origin, placed);
+		// 放置模板：pivot 用模板原点，方块坐标原样对到 origin
+		template.placeInWorld(level, origin, BlockPos.ZERO, new StructurePlaceSettings(),
+				level.getRandom(), 2);
 
-		BlockPos goal = new BlockPos(origin.getX() + 4, origin.getY() + 1, origin.getZ() + 4);
+		// 记录模板放下的所有非空气方块，结束时逐格清除
+		List<BlockPos> placed = new ArrayList<>();
+		for (int dx = -1; dx <= size.getX(); dx++) {
+			for (int dy = 0; dy < size.getY(); dy++) {
+				for (int dz = -1; dz <= size.getZ(); dz++) {
+					BlockPos p = origin.offset(dx, dy, dz);
+					if (!level.getBlockState(p).isAir()) placed.add(p);
+				}
+			}
+		}
+
+		BlockPos goal = new BlockPos(origin.getX() + size.getX() / 2, origin.getY() + 1,
+				origin.getZ() + size.getZ() - 2);
 		ItemStack markerStack = new ItemStack(Items.SEA_LANTERN);
 		markerStack.setCount(1);
 		ItemEntity marker = new ItemEntity(level, goal.getX() + 0.5, goal.getY() + 0.9, goal.getZ() + 0.5, markerStack);
@@ -98,7 +121,9 @@ public final class ArenaSystem {
 		SESSIONS.put(player.getUUID(),
 				new Session(level, player.getUUID(), home, origin, goal, placed, marker, deadline, suspended));
 
-		player.teleportTo(level, origin.getX() + 0.5, origin.getY() + 1.05, origin.getZ() + 0.5,
+		BlockPos spawn = new BlockPos(origin.getX() + size.getX() / 2, origin.getY() + 1,
+				origin.getZ() + size.getZ() / 2);
+		player.teleportTo(level, spawn.getX() + 0.5, spawn.getY() + 0.05, spawn.getZ() + 0.5,
 				NO_RELATIVE, player.getYRot(), player.getXRot(), false);
 		Msg.send(player, Component.translatable("msg.magicclover.withered.arena.start", SECONDS));
 		if (!suspended.isEmpty()) {
@@ -108,15 +133,15 @@ public final class ArenaSystem {
 	}
 
 	/** 从高空往下找一块 11×11×4 的净空。 */
-	private static BlockPos findSpace(ServerLevel level, int x, int z, int playerY) {
-		int max = Math.min(level.getMaxY() - 8, 312);
+	private static BlockPos findSpace(ServerLevel level, int x, int z, int playerY, Vec3i size) {
+		int max = Math.min(level.getMaxY() - size.getY() - 1, 312 - size.getY());
 		int min = Math.max(210, playerY + 60);
-		if (min > max) min = max - 8;
+		if (min > max) min = Math.max(64, max - 8);
 		for (int y = max; y >= min; y--) {
 			boolean clear = true;
-			for (int dx = -SIZE / 2 - 1; dx <= SIZE / 2 + 1 && clear; dx++) {
-				for (int dz = -SIZE / 2 - 1; dz <= SIZE / 2 + 1; dz++) {
-					for (int h = 0; h < 4; h++) {
+			for (int dx = -1; dx <= size.getX() && clear; dx++) {
+				for (int dz = -1; dz <= size.getZ(); dz++) {
+					for (int h = 0; h < size.getY(); h++) {
 						if (!level.getBlockState(new BlockPos(x + dx, y + h, z + dz)).isAir()) {
 							clear = false;
 							break;
@@ -128,33 +153,6 @@ public final class ArenaSystem {
 			if (clear) return new BlockPos(x, y, z);
 		}
 		return null;
-	}
-
-	private static void buildPlatform(ServerLevel level, BlockPos o, List<BlockPos> placed) {
-		int r = SIZE / 2;
-		for (int dx = -r; dx <= r; dx++) {
-			for (int dz = -r; dz <= r; dz++) {
-				BlockPos p = new BlockPos(o.getX() + dx, o.getY(), o.getZ() + dz);
-				level.setBlock(p, Blocks.POLISHED_ANDESITE.defaultBlockState(), 2);
-				placed.add(p);
-				boolean edge = Math.abs(dx) == r || Math.abs(dz) == r;
-				if (edge) {
-					for (int h = 1; h <= 2; h++) {
-						BlockPos wall = p.above(h);
-						level.setBlock(wall, Blocks.IRON_BARS.defaultBlockState(), 2);
-						placed.add(wall);
-					}
-				}
-			}
-		}
-		BlockPos goal = new BlockPos(o.getX() + r - 1, o.getY() + 1, o.getZ() + r - 1);
-		level.setBlock(goal, Blocks.SEA_LANTERN.defaultBlockState(), 2);
-		placed.add(goal);
-		for (int[] c : new int[][]{{-4,-4},{4,-4},{4,4}}) {
-			BlockPos lamp = new BlockPos(o.getX() + c[0], o.getY() + 1, o.getZ() + c[1]);
-			level.setBlock(lamp, Blocks.SEA_LANTERN.defaultBlockState(), 2);
-			placed.add(lamp);
-		}
 	}
 
 	private static void tick(ServerLevel level) {
