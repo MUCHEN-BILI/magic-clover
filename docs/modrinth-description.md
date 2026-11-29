@@ -349,3 +349,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 修正竞技场结构模板的 NBT 字段类型（size / pos 必须是整数列表），平台现在能正常生成。
 
 **English:** Fixed structure template tag types (size and pos must be int lists), so the arena platform now generates correctly.
+
+
+## 1.7.11
+
+修正调色板位打包解码，竞技场模板不再错位/缺墙。
+
+**English:** Fixed palette bit-packing decode; the arena template no longer has shifted or missing blocks.

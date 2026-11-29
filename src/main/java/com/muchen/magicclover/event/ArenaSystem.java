@@ -125,9 +125,9 @@ public final class ArenaSystem {
 		SESSIONS.put(player.getUUID(),
 				new Session(level, player.getUUID(), home, origin, goal, placed, marker, deadline, suspended));
 
-		// 出生点：玩家在地板的两个铁块处做的标记（模板局部坐标 38, 18~19）
+		// 出生点：玩家在地板的两个铁块处做的标记（模板局部坐标 38, 20~21）
 		BlockPos spawn = new BlockPos(origin.getX() + 38, origin.getY() + 1,
-				origin.getZ() + 19);
+				origin.getZ() + 21);
 		player.teleportTo(level, spawn.getX() + 0.5, spawn.getY() + 0.05, spawn.getZ() + 0.5,
 				NO_RELATIVE, player.getYRot(), player.getXRot(), false);
 		Msg.send(player, Component.translatable("msg.magicclover.withered.arena.start", SECONDS));
