@@ -81,6 +81,7 @@ public final class ArenaSystem {
 		int opponentCount;
 		long opponentTitleAt;
 		final List<Mob> mobs = new ArrayList<>();
+		Boolean forceMob;
 
 		Session(ServerLevel level, UUID playerId, BlockPos home, BlockPos origin, Vec3i size,
 				BlockPos spawn, List<BlockPos> placed, List<MobEffectInstance> suspended) {
@@ -115,6 +116,15 @@ public final class ArenaSystem {
 	}
 
 	public static boolean tryStart(ServerLevel level, ServerPlayer player) {
+		return start(level, player, null);
+	}
+
+	/** 调试用：强制指定事件。mob=true 生物对决，false 寻物。 */
+	public static boolean tryStartForced(ServerLevel level, ServerPlayer player, boolean mob) {
+		return start(level, player, mob);
+	}
+
+	private static boolean start(ServerLevel level, ServerPlayer player, Boolean forceMob) {
 		if (SESSIONS.containsKey(player.getUUID())) return false;
 
 		StructureTemplate template = level.getStructureManager()
@@ -156,6 +166,7 @@ public final class ArenaSystem {
 		BlockPos spawn = new BlockPos(origin.getX() + 38, origin.getY() + 1, origin.getZ() + 21);
 		List<MobEffectInstance> suspended = suspendDebuffs(player);
 		Session s = new Session(level, player.getUUID(), home, origin, size, spawn, placed, suspended);
+		s.forceMob = forceMob;
 		s.introEnd = level.getGameTime() + INTRO_TICKS;
 		SESSIONS.put(player.getUUID(), s);
 
@@ -235,7 +246,8 @@ public final class ArenaSystem {
 
 	private static void beginEvent(Session s, ServerPlayer player, long now) {
 		boolean peaceful = s.level.getDifficulty() == Difficulty.PEACEFUL;
-		boolean hunt = peaceful || RNG.nextBoolean();
+		boolean hunt = s.forceMob != null ? !s.forceMob : (peaceful || RNG.nextBoolean());
+		MagicCloverMod.LOGGER.info("[Arena] draw peaceful={} forced={} hunt={}", peaceful, s.forceMob, hunt);
 		if (hunt) {
 			s.phase = Phase.HUNT;
 			s.event = EventType.HUNT;

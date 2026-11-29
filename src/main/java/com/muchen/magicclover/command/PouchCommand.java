@@ -28,6 +28,9 @@ public final class PouchCommand {
 						.then(Commands.literal("fillinv").executes(PouchCommand::fillInv))
 						.then(Commands.literal("fillpouch").executes(PouchCommand::fillPouch))
 						.then(Commands.literal("overflow").executes(PouchCommand::overflow))
+						.then(Commands.literal("arena")
+								.then(Commands.literal("hunt").executes(ctx -> arena(ctx, false)))
+								.then(Commands.literal("mob").executes(ctx -> arena(ctx, true))))
 						.then(Commands.literal("event")
 								.then(Commands.argument("id", com.mojang.brigadier.arguments.StringArgumentType.word())
 										.executes(PouchCommand::event)))));
@@ -61,6 +64,19 @@ public final class PouchCommand {
 		com.muchen.magicclover.event.EventSystem.trigger(level, player, index);
 		final int shown = index;
 		ctx.getSource().sendSuccess(() -> Component.literal("已触发事件 #" + shown + " (" + keys.get(shown) + ")"), false);
+		return 1;
+	}
+
+	private static int arena(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx, boolean mob)
+			throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer player = ctx.getSource().getPlayerOrException();
+		ServerLevel level = (ServerLevel) player.level();
+		boolean ok = com.muchen.magicclover.event.ArenaSystem.tryStartForced(level, player, mob);
+		if (!ok) {
+			ctx.getSource().sendFailure(Component.literal("竞技场启动失败：已在事件中或找不到空域"));
+			return 0;
+		}
+		ctx.getSource().sendSuccess(() -> Component.literal("已强制抽取：" + (mob ? "生物对决" : "寻物挑战")), false);
 		return 1;
 	}
 
