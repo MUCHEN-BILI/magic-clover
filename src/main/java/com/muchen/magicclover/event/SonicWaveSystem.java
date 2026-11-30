@@ -32,17 +32,19 @@ public final class SonicWaveSystem {
 		final Vec3 dir;
 		final double range;
 		final float damage;
+		final double hitRadius;
 		final int effectTicks;
 		final long releaseTick;
 
 		Pending(ServerLevel level, UUID playerId, Vec3 origin, Vec3 dir,
-				double range, float damage, int effectTicks, long releaseTick) {
+				double range, float damage, double hitRadius, int effectTicks, long releaseTick) {
 			this.level = level;
 			this.playerId = playerId;
 			this.origin = origin;
 			this.dir = dir;
 			this.range = range;
 			this.damage = damage;
+			this.hitRadius = hitRadius;
 			this.effectTicks = effectTicks;
 			this.releaseTick = releaseTick;
 		}
@@ -66,7 +68,7 @@ public final class SonicWaveSystem {
 		level.sendParticles(ParticleTypes.SCULK_SOUL,
 				origin.x, origin.y, origin.z, 16, 0.45, 0.55, 0.45, 0.03);
 		PENDING.put(player.getUUID(), new Pending(level, player.getUUID(), origin, dir,
-				boosted ? 24.0 : 16.0, boosted ? 12.0f : 8.0f,
+				boosted ? 26.0 : 18.0, boosted ? 24.0f : 16.0f, boosted ? 3.5 : 2.5,
 				boosted ? 100 : 60, level.getGameTime() + 8L));
 	}
 
@@ -106,7 +108,7 @@ public final class SonicWaveSystem {
 
 		if (player == null) return;
 
-		double r = wallDist + 2.0;
+		double r = wallDist + p.hitRadius + 1.0;
 		AABB box = new AABB(p.origin.x - r, p.origin.y - r, p.origin.z - r,
 				p.origin.x + r, p.origin.y + r, p.origin.z + r);
 		Set<UUID> hit = new HashSet<>();
@@ -118,7 +120,7 @@ public final class SonicWaveSystem {
 			double t = to.dot(p.dir);
 			if (t < 0.0 || t > wallDist) continue;
 			Vec3 closest = p.origin.add(p.dir.scale(t));
-			if (center.subtract(closest).length() > 1.5) continue;
+			if (center.subtract(closest).length() > p.hitRadius) continue;
 			if (!hit.add(e.getUUID())) continue;
 
 			if (living.hurtServer(level, level.damageSources().sonicBoom(player), p.damage)) {
