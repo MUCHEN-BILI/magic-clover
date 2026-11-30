@@ -140,5 +140,19 @@
   "msg.magicclover.withered.arena.oob.warn": "§e[竞技场] §f别出去！再出界就要扣血了",
   "msg.magicclover.withered.arena.oob.damage": "§c[竞技场] §f出界惩罚：失去 %s 颗心",
   "msg.magicclover.withered.arena.win.hunt": "§a[竞技场] §f找到了目标，免罚",
-  "msg.magicclover.withered.arena.win.mob": "§a[竞技场] §f敌人清空，获得 %s 个绿宝石"
+  "msg.magicclover.withered.arena.win.mob": "§a[竞技场] §f敌人清空，获得 %s 个绿宝石",
+  "item.magicclover.magnet_clover": "磁力仓",
+  "item.magicclover.sonic_clover": "幽匿音波",
+  "tooltip.magicclover.magnet.desc": "§7右键：展开磁力场，把附近掉落物与经验收进临时仓",
+  "tooltip.magicclover.magnet.detail": "§e消耗红石强化：范围更大、时间更长",
+  "tooltip.magicclover.sonic.desc": "§7右键：蓄力后放出监守者式直线音波",
+  "tooltip.magicclover.sonic.detail": "§e消耗回响碎片强化：射程更远、伤害更高",
+  "tooltip.magicclover.skill.break": "§c每次使用都有概率碎裂",
+  "msg.magicclover.skill.magnet": "§b[磁力仓] §f磁力场展开，%s 秒内收集 %s 格内的掉落物与经验",
+  "msg.magicclover.skill.magnet.boost": "§e[磁力仓] §f红石强化：范围与时长提升",
+  "msg.magicclover.skill.sonic": "§5[幽匿音波] §f音波聚集……",
+  "msg.magicclover.skill.sonic.boost": "§e[幽匿音波] §f回响碎片强化：射程与伤害提升",
+  "msg.magicclover.skill.break.stardust": "§c[技能草] §f草碎了，掉出一点星屑……",
+  "msg.magicclover.skill.break.micro": "§c[技能草] §f草碎成了微光……",
+  "msg.magicclover.skill.magnet.done": "§b[磁力仓] §f收纳完成：%s 件物品、%s 点经验"
 }

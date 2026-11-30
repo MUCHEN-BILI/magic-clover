@@ -140,5 +140,19 @@
   "msg.magicclover.withered.arena.oob.warn": "§e[Arena] §fStay inside! Next time you leave, you take damage.",
   "msg.magicclover.withered.arena.oob.damage": "§c[Arena] §fOut of bounds: lost %s hearts",
   "msg.magicclover.withered.arena.win.hunt": "§a[Arena] §fTarget found. No penalty.",
-  "msg.magicclover.withered.arena.win.mob": "§a[Arena] §fEnemies cleared. Got %s emeralds."
+  "msg.magicclover.withered.arena.win.mob": "§a[Arena] §fEnemies cleared. Got %s emeralds.",
+  "item.magicclover.magnet_clover": "Magnetic Silo",
+  "item.magicclover.sonic_clover": "Sculk Sonic Wave",
+  "tooltip.magicclover.magnet.desc": "§7Right-click: deploy a magnetic field that stores nearby drops and XP",
+  "tooltip.magicclover.magnet.detail": "§eRedstone boost: larger radius and longer duration",
+  "tooltip.magicclover.sonic.desc": "§7Right-click: charge and fire a Warden-like sonic wave",
+  "tooltip.magicclover.sonic.detail": "§eEcho Shard boost: longer range and higher damage",
+  "tooltip.magicclover.skill.break": "§cMay shatter on each use",
+  "msg.magicclover.skill.magnet": "§b[Magnetic Silo] §fField active for %ss, radius %s blocks",
+  "msg.magicclover.skill.magnet.boost": "§e[Magnetic Silo] §fRedstone boost: range and duration increased",
+  "msg.magicclover.skill.sonic": "§5[Sculk Wave] §fGathering sound...",
+  "msg.magicclover.skill.sonic.boost": "§e[Sculk Wave] §fEcho Shard boost: range and damage increased",
+  "msg.magicclover.skill.break.stardust": "§c[Skill Clover] §fIt shattered into stardust...",
+  "msg.magicclover.skill.break.micro": "§c[Skill Clover] §fIt shattered into a faint glow...",
+  "msg.magicclover.skill.magnet.done": "§b[Magnetic Silo] §fCollected: %s items, %s XP"
 }

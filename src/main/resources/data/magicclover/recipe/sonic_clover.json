@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "ACA",
+    " A "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "C": "magicclover:basic_clover"
+  },
+  "result": {
+    "count": 1,
+    "id": "magicclover:sonic_clover"
+  }
+}

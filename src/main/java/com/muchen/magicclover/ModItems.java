@@ -39,6 +39,14 @@ public final class ModItems {
 	public static final Item WITHERED_CLOVER = register("withered_clover", WitheredCloverItem::new,
 			new Item.Properties().stacksTo(64));
 
+	// ===== 技能幸运草（第一批）=====
+	/** 磁力仓：右键展开磁力场，收集掉落物与经验 */
+	public static final Item MAGNET_CLOVER = register("magnet_clover", MagnetCloverItem::new,
+			new Item.Properties());
+	/** 幽匿音波：右键蓄力后释放监守者式直线音波 */
+	public static final Item SONIC_CLOVER = register("sonic_clover", SonicCloverItem::new,
+			new Item.Properties());
+
 	// ===== 功能物品 =====
 	public static final Item CLOVER_BUNDLE = register("clover_bundle", CloverBundleItem::new, new Item.Properties().stacksTo(16));
 	/** 低级幸运药剂：前期可用，无光晕 */
@@ -51,7 +59,8 @@ public final class ModItems {
 	public static final Item[] ALL_ITEMS = {
 			BASIC_CLOVER, WOOD_CLOVER, COAL_CLOVER, COPPER_CLOVER, LAPIS_CLOVER, IRON_CLOVER,
 			GOLD_CLOVER, DIAMOND_CLOVER, EMERALD_CLOVER, NETHERITE_CLOVER,
-			MOD_CLOVER, MOB_CLOVER, WITHERED_CLOVER, CLOVER_BUNDLE, LESSER_EVENT_POTION, EVENT_POTION
+			MOD_CLOVER, MOB_CLOVER, WITHERED_CLOVER, MAGNET_CLOVER, SONIC_CLOVER,
+			CLOVER_BUNDLE, LESSER_EVENT_POTION, EVENT_POTION
 	};
 
 	public static void initialize() {

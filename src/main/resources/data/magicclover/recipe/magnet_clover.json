@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "ICI",
+    " R "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "magicclover:basic_clover",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "count": 1,
+    "id": "magicclover:magnet_clover"
+  }
+}

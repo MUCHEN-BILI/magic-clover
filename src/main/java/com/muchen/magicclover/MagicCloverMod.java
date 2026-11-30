@@ -2,8 +2,11 @@ package com.muchen.magicclover;
 
 import com.muchen.magicclover.command.PouchCommand;
 import com.muchen.magicclover.config.ModConfig;
+import com.muchen.magicclover.ModDataComponents;
 import com.muchen.magicclover.event.EventMarkers;
 import com.muchen.magicclover.event.ArenaSystem;
+import com.muchen.magicclover.event.MagnetSiloSystem;
+import com.muchen.magicclover.event.SonicWaveSystem;
 import com.muchen.magicclover.event.FateChoice;
 import com.muchen.magicclover.event.LootModifiers;
 import com.muchen.magicclover.event.MiningDrops;
@@ -34,6 +37,9 @@ public class MagicCloverMod implements ModInitializer {
 
 		// 加载配置
 		ModConfig.load();
+
+		// 注册技能草的数据组件（必须在物品之前）
+		ModDataComponents.register();
 
 		// 初始化物品
 		ModItems.initialize();
@@ -70,6 +76,8 @@ public class MagicCloverMod implements ModInitializer {
 		// 参与型事件掉落物的发光指引（轮廓 + 光柱）
 		EventMarkers.register();
 		ArenaSystem.register();
+		MagnetSiloSystem.register();
+		SonicWaveSystem.register();
 
 		// 命运抉择：两个真箱子的会话与结算
 		FateChoice.register();

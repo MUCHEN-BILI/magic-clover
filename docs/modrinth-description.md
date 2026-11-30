@@ -377,3 +377,10 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 新增调试命令 `/cloverpouch arena hunt|mob`，用于直接测试两种竞技场事件；并记录抽签日志。
 
 **English:** Added `/cloverpouch arena hunt|mob` for testing both arena events, plus draw logging.
+
+
+## 1.9.0 技能幸运草
+
+第一批技能草登场：磁力仓（临时收容附近掉落物与经验，结束统一入包）和幽匿音波（复刻监守者 sonic boom 粒子与音效的直线冲击波，不穿墙、不破坏方块）。技能草可重复使用，每次消耗饥饿值，有概率碎裂；红石 / 回响碎片可强化。若同时安装 Lumenfly，碎裂时有机会掉出星屑。
+
+**English:** First skill clovers: Magnetic Silo and Sculk Sonic Wave. Reusable, hunger cost, chance to shatter, optional material boosts, and a Lumenfly stardust crossover.
