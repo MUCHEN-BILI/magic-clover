@@ -28,6 +28,12 @@ public final class PouchCommand {
 						.then(Commands.literal("fillinv").executes(PouchCommand::fillInv))
 						.then(Commands.literal("fillpouch").executes(PouchCommand::fillPouch))
 						.then(Commands.literal("overflow").executes(PouchCommand::overflow))
+						.then(Commands.literal("filter").executes(ctx -> {
+							ServerPlayer player = ctx.getSource().getPlayerOrException();
+							com.muchen.magicclover.util.ItemFilterOpener.open(player);
+							ctx.getSource().sendSuccess(() -> Component.literal("已打开模组物品剔除界面"), false);
+							return 1;
+						}))
 						.then(Commands.literal("arena")
 								.then(Commands.literal("hunt").executes(ctx -> arena(ctx, false)))
 								.then(Commands.literal("mob").executes(ctx -> arena(ctx, true))))

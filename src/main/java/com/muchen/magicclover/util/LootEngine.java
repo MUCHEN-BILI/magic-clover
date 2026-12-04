@@ -1,6 +1,7 @@
 package com.muchen.magicclover.util;
 
 import com.muchen.magicclover.MagicCloverMod;
+import com.muchen.magicclover.data.ModItemFilterData;
 import com.muchen.magicclover.data.PouchData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -11,6 +12,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -307,10 +309,16 @@ public final class LootEngine {
 	 * 从所有已注册的模组物品中等概率抽取（排除原版与本模组物品）。
 	 * 结果可能为 null（若没有模组物品）。
 	 */
-	public static ItemStack pickModItem() {
+	public static ItemStack pickModItem(ServerPlayer player) {
 		if (!modCacheBuilt) buildModCache();
 		if (modItemCache.isEmpty()) return null;
-		Item item = modItemCache.get((int) (Math.random() * modItemCache.size()));
+		ModItemFilterData filter = ModItemFilterData.get((ServerLevel) player.level());
+		List<Item> allowed = new ArrayList<>();
+		for (Item item : modItemCache) {
+			if (filter.isAllowed(player.getUUID(), item)) allowed.add(item);
+		}
+		if (allowed.isEmpty()) return null;
+		Item item = allowed.get((int) (Math.random() * allowed.size()));
 		return new ItemStack(item);
 	}
 
@@ -320,12 +328,8 @@ public final class LootEngine {
 		for (Item item : BuiltInRegistries.ITEM) {
 			Identifier id = BuiltInRegistries.ITEM.getKey(item);
 			if (id == null) continue;
-			String ns = id.getNamespace();
-			// 排除原版、本模组、以及配置里屏蔽的命名空间/物品
-			if (ns.equals("minecraft") || ns.equals(MagicCloverMod.MOD_ID)) continue;
-			if (cfg.modItemBlacklistNamespaces.contains(ns)) continue;
-			if (cfg.modItemBlacklist.contains(id.toString())) continue;
-			if (isBanned(item, id)) continue;
+			// 候选判定统一交给规则类：原版/本模组/配置黑名单/全局硬排除
+			if (!ModItemFilterRules.isCandidate(item, id)) continue;
 			modItemCache.add(item);
 		}
 		modCacheBuilt = true;

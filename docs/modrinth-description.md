@@ -379,15 +379,22 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 **English:** Added `/cloverpouch arena hunt|mob` for testing both arena events, plus draw logging.
 
 
-## 1.9.1 技能幸运草
+## 1.10.0 技能幸运草
 
 第一批技能草登场：磁力仓（临时收容附近掉落物与经验，结束统一入包）和幽匿音波（复刻监守者 sonic boom 粒子与音效的直线冲击波，不穿墙、不破坏方块）。技能草可重复使用，每次消耗饥饿值，有概率碎裂；红石 / 回响碎片可强化。若同时安装 Lumenfly，碎裂时有机会掉出星屑。
 
 **English:** First skill clovers: Magnetic Silo and Sculk Sonic Wave. Reusable, hunger cost, chance to shatter, optional material boosts, and a Lumenfly stardust crossover.
 
 
-## 1.9.1
+## 1.10.0
 
 幽匿音波加强：基础伤害 8→16，强化伤害 12→24；命中半径 1.5→2.5（强化 3.5）；射程 16→18（强化 24→26）。
 
 **English:** Sculk Sonic Wave buffed: base damage 8→16, boosted 12→24; hit radius 1.5→2.5 (boosted 3.5); range 16→18 (boosted 24→26).
+
+
+## 1.10.0 模组物品剔除
+
+新增玩家独立的模组物品筛选界面（按 I 或 `/cloverpouch filter` 打开）：搜索、分页、逐件勾选允许/剔除，带「可疑」分类。展示用/占位/调试类物品默认剔除，玩家可覆盖；按玩家保存到世界数据，TACZ 独立路径不受影响。
+
+**English:** Added a per-player mod item filter screen (I key or `/cloverpouch filter`) with search, paging, and per-item allow/block toggles. Suspicious/display items are blocked by default but can be overridden.

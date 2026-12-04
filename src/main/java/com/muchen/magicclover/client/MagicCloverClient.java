@@ -1,7 +1,9 @@
 package com.muchen.magicclover.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.muchen.magicclover.net.OpenItemFilterPayload;
 import com.muchen.magicclover.net.OpenPouchPayload;
+import com.muchen.magicclover.net.SyncItemFilterPayload;
 import com.muchen.magicclover.pouch.PouchOpener;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -15,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 /** 客户端：P 键开袋、把原版箱子界面替换成带箭头的口袋界面。 */
 public class MagicCloverClient implements ClientModInitializer {
 	public static KeyMapping pouchKey;
+	public static KeyMapping itemFilterKey;
 
 	@Override
 	public void onInitializeClient() {
@@ -24,10 +27,27 @@ public class MagicCloverClient implements ClientModInitializer {
 				GLFW.GLFW_KEY_P,
 				KeyMapping.Category.MISC));
 
+		itemFilterKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+				"key.magicclover.item_filter",
+				InputConstants.Type.KEYSYM,
+				GLFW.GLFW_KEY_I,
+				KeyMapping.Category.MISC));
+
+		ClientPlayNetworking.registerGlobalReceiver(SyncItemFilterPayload.TYPE, (payload, context) ->
+				context.client().execute(() -> {
+					ModItemFilterScreen.applyOverrides(payload.overrides());
+					context.client().setScreen(new ModItemFilterScreen(context.client().screen));
+				}));
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (pouchKey.consumeClick()) {
 				if (client.player != null) {
 					ClientPlayNetworking.send(new OpenPouchPayload());
+				}
+			}
+			while (itemFilterKey.consumeClick()) {
+				if (client.player != null) {
+					ClientPlayNetworking.send(new OpenItemFilterPayload());
 				}
 			}
 
