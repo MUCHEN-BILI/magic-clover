@@ -172,5 +172,18 @@
   "gui.magicclover.item_filter.allowed": "§a已允许进入奖池",
   "gui.magicclover.item_filter.blocked": "§c已剔除",
   "gui.magicclover.item_filter.suspicious": "§c可疑物品（默认剔除）",
-  "gui.magicclover.item_filter.normal": "普通模组物品"
+  "gui.magicclover.item_filter.normal": "普通模组物品",
+  "item.magicclover.mace_clover_t1": "重锤幸运草·一阶",
+  "item.magicclover.mace_clover_t2": "重锤幸运草·二阶",
+  "item.magicclover.mace_clover_t3": "重锤幸运草·三阶",
+  "tooltip.magicclover.mace_clover.tier": "§7空中伤害：%s~%s + 离地高度×%s（无软上限）",
+  "tooltip.magicclover.mace_clover.ground": "§7钝化地面模式：固定 %s 点伤害",
+  "tooltip.magicclover.mace_clover.repair": "§e潜行 + 副手重锤右键：消耗 1 把重锤修复 50% 耐久",
+  "tooltip.magicclover.mace_clover.blunted": "§c已钝化：只能用地面模式",
+  "msg.magicclover.mace_clover.hit": "§b[重锤草] §f造成 %s 点伤害（离地 %s 格，%s）",
+  "msg.magicclover.mace_clover.swing": "§b[重锤草] §f挥空了（%s 点，离地 %s 格，%s）",
+  "msg.magicclover.mace_clover.mode.ground": "地面模式",
+  "msg.magicclover.mace_clover.mode.air": "空中模式",
+  "msg.magicclover.mace_clover.repair.full": "§e[重锤草] §f耐久已满",
+  "msg.magicclover.mace_clover.repair": "§a[重锤草] §f用重锤修复了 %s 点耐久"
 }

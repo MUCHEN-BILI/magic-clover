@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DMD",
+    "D2D",
+    "DND"
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "M": "minecraft:mace",
+    "2": "magicclover:mace_clover_t2",
+    "N": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "magicclover:mace_clover_t3"
+  }
+}

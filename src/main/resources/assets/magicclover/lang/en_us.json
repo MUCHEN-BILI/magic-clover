@@ -172,5 +172,18 @@
   "gui.magicclover.item_filter.allowed": "§aAllowed in mod pool",
   "gui.magicclover.item_filter.blocked": "§cBlocked",
   "gui.magicclover.item_filter.suspicious": "§cSuspicious (blocked by default)",
-  "gui.magicclover.item_filter.normal": "Normal mod item"
+  "gui.magicclover.item_filter.normal": "Normal mod item",
+  "item.magicclover.mace_clover_t1": "Mace Clover T1",
+  "item.magicclover.mace_clover_t2": "Mace Clover T2",
+  "item.magicclover.mace_clover_t3": "Mace Clover T3",
+  "tooltip.magicclover.mace_clover.tier": "§7Air damage: %s~%s + height x%s (no soft cap)",
+  "tooltip.magicclover.mace_clover.ground": "§7Blunted ground mode: fixed %s damage",
+  "tooltip.magicclover.mace_clover.repair": "§eSneak + Mace in offhand, right-click: consume 1 Mace to restore 50% durability",
+  "tooltip.magicclover.mace_clover.blunted": "§cBlunted: ground mode only",
+  "msg.magicclover.mace_clover.hit": "§b[Mace Clover] §fDealt %s damage (height %s, %s)",
+  "msg.magicclover.mace_clover.swing": "§b[Mace Clover] §fMissed (%s damage, height %s, %s)",
+  "msg.magicclover.mace_clover.mode.ground": "ground mode",
+  "msg.magicclover.mace_clover.mode.air": "air mode",
+  "msg.magicclover.mace_clover.repair.full": "§e[Mace Clover] §fAlready fully repaired",
+  "msg.magicclover.mace_clover.repair": "§a[Mace Clover] §fRestored %s durability with a Mace"
 }
