@@ -54,6 +54,8 @@ public class ModItemFilterScreen extends Screen {
 	private int guiHeight;
 	private int cellW;
 	private int cellH = 44;
+	private int gridTop;
+	private int footerY;
 
 	public ModItemFilterScreen(Screen parent) {
 		super(Component.translatable("gui.magicclover.item_filter.title"));
@@ -64,13 +66,17 @@ public class ModItemFilterScreen extends Screen {
 	@Override
 	protected void init() {
 		super.init();
-		guiWidth = Math.min(600, width - 40);
-		guiHeight = Math.min(420, height - 40);
+		guiWidth = Math.min(600, width - 20);
+		guiHeight = Math.min(420, height - 20);
 		guiLeft = (width - guiWidth) / 2;
 		guiTop = (height - guiHeight) / 2;
 		cellW = Math.max(42, (guiWidth - 24) / COLS);
+		gridTop = guiTop + 74;
+		footerY = guiTop + guiHeight - 24;
+		int available = Math.max(ROWS * 22, footerY - gridTop - 6);
+		cellH = Math.max(22, Math.min(44, available / ROWS));
 
-		searchBox = new EditBox(font, guiLeft + 10, guiTop + 30, guiWidth - 20, 20,
+		searchBox = new EditBox(font, guiLeft + 10, guiTop + 26, guiWidth - 20, 18,
 				Component.translatable("gui.magicclover.item_filter.search"));
 		searchBox.setMaxLength(96);
 		searchBox.setResponder(s -> {
@@ -80,22 +86,21 @@ public class ModItemFilterScreen extends Screen {
 		});
 		addRenderableWidget(searchBox);
 
-		int tabY = guiTop + 58;
+		int tabY = guiTop + 50;
 		int tabW = (guiWidth - 34) / 4;
 		addTab(Tab.ALL, "gui.magicclover.item_filter.tab.all", guiLeft + 10, tabY, tabW);
 		addTab(Tab.ALLOWED, "gui.magicclover.item_filter.tab.allowed", guiLeft + 12 + tabW, tabY, tabW);
 		addTab(Tab.BLOCKED, "gui.magicclover.item_filter.tab.blocked", guiLeft + 14 + tabW * 2, tabY, tabW);
 		addTab(Tab.SUSPICIOUS, "gui.magicclover.item_filter.tab.suspicious", guiLeft + 16 + tabW * 3, tabY, tabW);
 
-		int footY = guiTop + guiHeight - 28;
 		addRenderableWidget(Button.builder(Component.translatable("gui.magicclover.item_filter.prev"),
-				b -> changePage(-1)).bounds(guiLeft + 10, footY, 46, 20).build());
+				b -> changePage(-1)).bounds(guiLeft + 10, footerY, 46, 18).build());
 		addRenderableWidget(Button.builder(Component.translatable("gui.magicclover.item_filter.next"),
-				b -> changePage(1)).bounds(guiLeft + 62, footY, 46, 20).build());
+				b -> changePage(1)).bounds(guiLeft + 62, footerY, 46, 18).build());
 		addRenderableWidget(Button.builder(Component.translatable("gui.magicclover.item_filter.reset"),
-				b -> resetRecommended()).bounds(guiLeft + 118, footY, 80, 20).build());
+				b -> resetRecommended()).bounds(guiLeft + 118, footerY, 80, 18).build());
 		addRenderableWidget(Button.builder(Component.translatable("gui.magicclover.item_filter.close"),
-				b -> onClose()).bounds(guiLeft + guiWidth - 70, footY, 60, 20).build());
+				b -> onClose()).bounds(guiLeft + guiWidth - 70, footerY, 60, 18).build());
 
 		rebuildVisible();
 	}
@@ -164,16 +169,18 @@ public class ModItemFilterScreen extends Screen {
 	}
 
 	@Override
-	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-		renderBackground(g, mouseX, mouseY, delta);
+	public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
+		super.renderBackground(g, mouseX, mouseY, delta);
 		g.fill(guiLeft, guiTop, guiLeft + guiWidth, guiTop + guiHeight, 0xC0101010);
-		g.drawString(font, title, guiLeft + 10, guiTop + 10, 0xFFF3C64F, true);
+		g.drawString(font, title, guiLeft + 10, guiTop + 6, 0xFFF3C64F, true);
+	}
 
+	@Override
+	public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
 		super.render(g, mouseX, mouseY, delta);
 
 		Candidate hovered = null;
 		int start = page * PER_PAGE;
-		int gridTop = guiTop + 86;
 		for (int i = 0; i < PER_PAGE; i++) {
 			int index = start + i;
 			if (index >= visible.size()) break;
@@ -183,17 +190,19 @@ public class ModItemFilterScreen extends Screen {
 			int x = guiLeft + 12 + col * cellW;
 			int y = gridTop + row * cellH;
 			g.fill(x, y, x + cellW - 3, y + cellH - 3, 0x55333333);
-			g.renderItem(new ItemStack(c.item), x + 18, y + 2);
-			g.drawString(font, allowed(c) ? "§a✔" : "§c✘", x + 4, y + 5, 0xFFFFFF, true);
+			g.renderItem(new ItemStack(c.item), x + 18, y + 1);
+			g.drawString(font, allowed(c) ? "§a✔" : "§c✘", x + 4, y + 2, 0xFFFFFF, true);
 			if (c.suspicious) {
-				g.drawString(font, "§c?", x + cellW - 14, y + 5, 0xFFFFFF, true);
+				g.drawString(font, "§c?", x + cellW - 14, y + 2, 0xFFFFFF, true);
 			}
-			String name = c.item.getName(new ItemStack(c.item)).getString();
-			int maxChars = Math.max(4, (cellW - 8) / Math.max(1, font.width("A")));
-			if (name.length() > maxChars) {
-				name = name.substring(0, maxChars - 1) + "…";
+			if (cellH >= 34) {
+				String name = c.item.getName(new ItemStack(c.item)).getString();
+				int maxChars = Math.max(4, (cellW - 8) / Math.max(1, font.width("A")));
+				if (name.length() > maxChars) {
+					name = name.substring(0, maxChars - 1) + "…";
+				}
+				g.drawString(font, name, x + 4, y + 21, 0xFFFFFFFF, false);
 			}
-			g.drawString(font, name, x + 4, y + 25, 0xFFFFFFFF, false);
 
 			if (mouseX >= x && mouseX < x + cellW - 3 && mouseY >= y && mouseY < y + cellH - 3) {
 				hovered = c;
@@ -201,9 +210,11 @@ public class ModItemFilterScreen extends Screen {
 		}
 
 		g.drawString(font, Component.translatable("gui.magicclover.item_filter.page", page + 1, maxPage),
-				guiLeft + 118, guiTop + guiHeight - 26, 0xFFFFFF, true);
-		g.drawString(font, Component.translatable("gui.magicclover.item_filter.autosave"),
-				guiLeft + guiWidth - 150, guiTop + guiHeight - 26, 0xAAAAAA, false);
+				guiLeft + 178, footerY + 2, 0xFFFFFF, true);
+		if (guiWidth > 520) {
+			g.drawString(font, Component.translatable("gui.magicclover.item_filter.autosave"),
+					guiLeft + guiWidth - 150, footerY + 2, 0xAAAAAA, false);
+		}
 
 		if (hovered != null) drawTooltip(g, hovered, mouseX, mouseY);
 	}
@@ -235,7 +246,6 @@ public class ModItemFilterScreen extends Screen {
 		if (event.button() != 0) return false;
 		int mx = (int) event.x();
 		int my = (int) event.y();
-		int gridTop = guiTop + 86;
 		int start = page * PER_PAGE;
 		for (int i = 0; i < PER_PAGE; i++) {
 			int index = start + i;
