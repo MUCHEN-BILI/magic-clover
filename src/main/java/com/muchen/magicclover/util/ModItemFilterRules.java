@@ -29,8 +29,8 @@ public final class ModItemFilterRules {
 		if (item == null || item == Items.AIR || id == null) return true;
 		String ns = id.getNamespace();
 		String path = id.getPath().toLowerCase(Locale.ROOT);
-		if (ns.equals("items_displayed") || ns.equals("prefab")) return true;
-		if (ns.contains("display") || path.contains("display")) return true;
+		// items_displayed 整包都是展示用假物品；prefab 是正常建筑模组，不能整包剔除
+		if (ns.equals("items_displayed")) return true;
 		if (path.contains("debug") || path.contains("test") || path.contains("dummy")
 				|| path.contains("placeholder") || path.contains("spawner")
 				|| path.contains("command") || path.contains("barrier")
