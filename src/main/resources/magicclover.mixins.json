@@ -2,7 +2,7 @@
   "required": true,
   "package": "com.muchen.magicclover.mixin",
   "compatibilityLevel": "JAVA_21",
-  "minVersion": "0.14",
+  "minVersion": "0.8",
   "mixins": [
     "LevelBlockChangeMixin"
   ],
