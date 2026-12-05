@@ -1,7 +1,6 @@
 package com.muchen.magicclover.items;
 
 import com.muchen.magicclover.util.Msg;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,8 +19,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -31,7 +28,9 @@ import java.util.function.Consumer;
 /**
  * 重锤幸运草：三阶工具型技能草。
  *
- * <p>统一 500 耐久，每次攻击消耗 1 点；耐久耗尽后不消失，而是进入钝化地面模式。
+ * <p><b>左键攻击</b>（和原版重锤一致），猛击判定沿用原版的
+ * {@code fallDistance > 1.5 且非鞘翅飞行}——不是去数脚下有多少格空气。
+ * 统一 500 耐久，命中消耗 1 点；耐久耗尽不消失，进入钝化地面模式。
  * 潜行 + 副手持重锤右键可用一把重锤恢复 50% 耐久。</p>
  */
 public class MaceCloverItem extends Item {
@@ -55,6 +54,8 @@ public class MaceCloverItem extends Item {
 	private static final int MAX_DURABILITY = 500;
 	private static final int REPAIR_PERCENT = 50;
 	private static final double ATTACK_RADIUS = 3.5;
+	/** 与原版 MaceItem.SMASH_ATTACK_FALL_THRESHOLD 一致 */
+	private static final float SMASH_FALL_THRESHOLD = 1.5f;
 
 	private final Tier tier;
 
@@ -63,22 +64,20 @@ public class MaceCloverItem extends Item {
 		this.tier = tier;
 	}
 
-	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		ItemStack stack = player.getItemInHand(hand);
+	/** 是否处于原版意义上的「猛击状态」：真实下落超过 1.5 格且没在鞘翅飞行。 */
+	public static boolean canSmash(Player player) {
+		return player.fallDistance > SMASH_FALL_THRESHOLD && !player.isFallFlying();
+	}
 
-		// 潜行 + 副手重锤 = 修补
-		if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND
-				&& player.getOffhandItem().getItem() == Items.MACE) {
-			return repair(level, player, stack);
-		}
-
-		if (level.isClientSide()) return InteractionResult.PASS;
-		ServerLevel serverLevel = (ServerLevel) level;
-
+	/**
+	 * 由 {@code AttackEntityCallback} 在玩家左键打到实体时调用。
+	 * 自己走全部伤害/耐久/特效逻辑，并取消原版攻击（由回调返回 SUCCESS）。
+	 */
+	public void onLeftClickAttack(ServerLevel level, ServerPlayer player, ItemStack stack) {
 		boolean blunted = stack.getDamageValue() >= stack.getMaxDamage();
-		int height = blunted ? 0 : heightAboveGround(level, player);
-		float damage = blunted ? GROUND_DAMAGE : rollDamage(height);
+		boolean smash = !blunted && canSmash(player);
+		int fall = smash ? Math.max(0, (int) Math.floor(player.fallDistance)) : 0;
+		float damage = blunted ? GROUND_DAMAGE : rollDamage(fall);
 
 		DamageSource source = level.damageSources().mace(player);
 		Vec3 look = player.getLookAngle();
@@ -91,11 +90,11 @@ public class MaceCloverItem extends Item {
 			Vec3 to = e.getBoundingBox().getCenter().subtract(player.getEyePosition());
 			if (to.dot(look) < 0.0) continue;
 			LivingEntity living = (LivingEntity) e;
-			if (living.hurtServer(serverLevel, source, damage)) {
+			if (living.hurtServer(level, source, damage)) {
 				hit = true;
 				Vec3 away = e.position().subtract(player.position()).normalize();
 				living.push(away.x * 0.9, 0.35, away.z * 0.9);
-				serverLevel.sendParticles(ParticleTypes.CRIT,
+				level.sendParticles(ParticleTypes.CRIT,
 						e.getX(), e.getY() + e.getBbHeight() * 0.5, e.getZ(),
 						12, 0.35, 0.35, 0.35, 0.05);
 			}
@@ -103,29 +102,42 @@ public class MaceCloverItem extends Item {
 
 		level.playSound(null, player.blockPosition(),
 				blunted ? SoundEvents.MACE_SMASH_GROUND
-						: (damage >= 200 ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_AIR),
+						: (smash ? SoundEvents.MACE_SMASH_GROUND_HEAVY : SoundEvents.MACE_SMASH_AIR),
 				SoundSource.PLAYERS, 1.4f, 1.0f);
-		serverLevel.sendParticles(ParticleTypes.CLOUD,
+		level.sendParticles(ParticleTypes.CLOUD,
 				player.getX(), player.getY() + 0.2, player.getZ(),
 				18, 0.45, 0.15, 0.45, 0.08);
 
-		// 空中攻击模仿重锤的短时滞空与下落高度重置
-		if (!blunted) {
-			player.setDeltaMovement(player.getDeltaMovement().x, 0.01, player.getDeltaMovement().z);
-			player.fallDistance = 0.0f;
-			if (player instanceof ServerPlayer serverPlayer) {
-				serverPlayer.setSpawnExtraParticlesOnFall(true);
-			}
+		// 模仿原版重锤：猛击后清空下落动量并重置 fallDistance
+		if (smash) {
+			Vec3 v = player.getDeltaMovement();
+			player.setDeltaMovement(v.x, 0.01, v.z);
+			player.resetFallDistance();
+			player.setSpawnExtraParticlesOnFall(true);
+		}
+		// 每次命中消耗 1 点耐久（挥空不扣）
+		if (hit) {
 			stack.setDamageValue(Math.min(stack.getMaxDamage(), stack.getDamageValue() + 1));
 		}
 
+		String modeKey = blunted || !smash
+				? "msg.magicclover.mace_clover.mode.ground"
+				: "msg.magicclover.mace_clover.mode.air";
 		Msg.send(player, Component.translatable(hit
 						? "msg.magicclover.mace_clover.hit"
 						: "msg.magicclover.mace_clover.swing",
-				(int) Math.round(damage), height, blunted
-						? Component.translatable("msg.magicclover.mace_clover.mode.ground")
-						: Component.translatable("msg.magicclover.mace_clover.mode.air")));
-		return InteractionResult.SUCCESS;
+				(int) Math.round(damage), fall, Component.translatable(modeKey)));
+	}
+
+	/** 右键现在只保留「潜行 + 副手重锤」修补，不再攻击。 */
+	@Override
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (player.isShiftKeyDown() && hand == InteractionHand.MAIN_HAND
+				&& player.getOffhandItem().getItem() == Items.MACE) {
+			return repair(level, player, stack);
+		}
+		return InteractionResult.PASS;
 	}
 
 	private InteractionResult repair(Level level, Player player, ItemStack stack) {
@@ -143,24 +155,9 @@ public class MaceCloverItem extends Item {
 		return InteractionResult.SUCCESS;
 	}
 
-	private float rollDamage(int height) {
+	private float rollDamage(int fall) {
 		int randomPart = (int) (Math.random() * (tier.randomRange + 1));
-		return tier.minDamage + randomPart + (float) height * tier.heightScale;
-	}
-
-	/** 离地高度：脚下第一个实体方块到脚底的垂直距离，不是世界 Y 坐标。 */
-	private static int heightAboveGround(Level level, Player player) {
-		BlockPos pos = player.blockPosition();
-		int feetY = pos.getY();
-		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(pos.getX(), feetY, pos.getZ());
-		for (int i = 0; i < 128; i++) {
-			BlockState state = level.getBlockState(cursor);
-			if (!state.isAir() && state.getBlock() != Blocks.BARRIER) {
-				return Math.max(0, feetY - cursor.getY() - 1);
-			}
-			cursor.move(0, -1, 0);
-		}
-		return 128;
+		return tier.minDamage + randomPart + (float) fall * tier.heightScale;
 	}
 
 	@Override

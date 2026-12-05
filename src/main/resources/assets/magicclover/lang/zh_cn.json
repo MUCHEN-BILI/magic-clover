@@ -176,7 +176,7 @@
   "item.magicclover.mace_clover_t1": "重锤幸运草·一阶",
   "item.magicclover.mace_clover_t2": "重锤幸运草·二阶",
   "item.magicclover.mace_clover_t3": "重锤幸运草·三阶",
-  "tooltip.magicclover.mace_clover.tier": "§7空中伤害：%s~%s + 离地高度×%s（无软上限）",
+  "tooltip.magicclover.mace_clover.tier": "§7左键攻击：%s~%s + 下落距离×%s（无软上限）",
   "tooltip.magicclover.mace_clover.ground": "§7钝化地面模式：固定 %s 点伤害",
   "tooltip.magicclover.mace_clover.repair": "§e潜行 + 副手重锤右键：消耗 1 把重锤修复 50% 耐久",
   "tooltip.magicclover.mace_clover.blunted": "§c已钝化：只能用地面模式",
@@ -189,5 +189,6 @@
   "item.magicclover.echo_clover": "回声幸运草",
   "tooltip.magicclover.echo.usage": "§7右键：30 秒内感知周围的脚步与机械动静",
   "tooltip.magicclover.echo.filter": "§8自己的脚步与手动破坏的方块不会被标记",
-  "msg.magicclover.echo.activated": "§b[回声草] §f声纹感知已开启 %s 秒"
+  "msg.magicclover.echo.activated": "§b[回声草] §f声纹感知已开启 %s 秒",
+  "tooltip.magicclover.mace_clover.usage": "§7左键攻击：下落超过 1.5 格触发猛击，和原版重锤一样"
 }

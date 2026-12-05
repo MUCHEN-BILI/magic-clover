@@ -81,6 +81,18 @@ public class MagicCloverMod implements ModInitializer {
 		SonicWaveSystem.register();
 		FootstepEchoSystem.register();
 
+		// 重锤幸运草：左键攻击（模仿原版重锤的攻击方式）
+		net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+			if (level.isClientSide()) return net.minecraft.world.InteractionResult.PASS;
+			ItemStack held = player.getItemInHand(hand);
+			if (held.getItem() instanceof com.muchen.magicclover.items.MaceCloverItem mace
+					&& player instanceof net.minecraft.server.level.ServerPlayer sp) {
+				mace.onLeftClickAttack((net.minecraft.server.level.ServerLevel) level, sp, held);
+				return net.minecraft.world.InteractionResult.SUCCESS;
+			}
+			return net.minecraft.world.InteractionResult.PASS;
+		});
+
 		// 玩家自己破坏的方块不算声源（回声草）
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register(
 				(level, player, pos, state, blockEntity) -> {

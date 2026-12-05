@@ -176,7 +176,7 @@
   "item.magicclover.mace_clover_t1": "Mace Clover T1",
   "item.magicclover.mace_clover_t2": "Mace Clover T2",
   "item.magicclover.mace_clover_t3": "Mace Clover T3",
-  "tooltip.magicclover.mace_clover.tier": "§7Air damage: %s~%s + height x%s (no soft cap)",
+  "tooltip.magicclover.mace_clover.tier": "§7Left-click: %s~%s + fall distance x%s (no soft cap)",
   "tooltip.magicclover.mace_clover.ground": "§7Blunted ground mode: fixed %s damage",
   "tooltip.magicclover.mace_clover.repair": "§eSneak + Mace in offhand, right-click: consume 1 Mace to restore 50% durability",
   "tooltip.magicclover.mace_clover.blunted": "§cBlunted: ground mode only",
@@ -189,5 +189,6 @@
   "item.magicclover.echo_clover": "Echo Clover",
   "tooltip.magicclover.echo.usage": "§7Right-click: sense nearby footsteps and machinery for 30s",
   "tooltip.magicclover.echo.filter": "§8Your own steps and hand-broken blocks are ignored",
-  "msg.magicclover.echo.activated": "§b[Echo Clover] §fSound sense active for %s seconds"
+  "msg.magicclover.echo.activated": "§b[Echo Clover] §fSound sense active for %s seconds",
+  "tooltip.magicclover.mace_clover.usage": "§7Left-click to attack; smash triggers after falling 1.5+ blocks"
 }

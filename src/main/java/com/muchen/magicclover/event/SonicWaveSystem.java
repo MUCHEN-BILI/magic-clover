@@ -63,8 +63,8 @@ public final class SonicWaveSystem {
 	public static void cast(ServerLevel level, ServerPlayer player, boolean boosted) {
 		Vec3 origin = player.getEyePosition();
 		Vec3 dir = player.getLookAngle();
-		level.playSound(player, player.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE,
-				SoundSource.PLAYERS, 1.0f, 1.0f);
+		level.playSound(null, player.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE,
+				SoundSource.PLAYERS, 1.6f, 1.0f);
 		level.sendParticles(ParticleTypes.SCULK_SOUL,
 				origin.x, origin.y, origin.z, 16, 0.45, 0.55, 0.45, 0.03);
 		PENDING.put(player.getUUID(), new Pending(level, player.getUUID(), origin, dir,
@@ -103,8 +103,11 @@ public final class SonicWaveSystem {
 			Vec3 point = p.origin.add(p.dir.scale(i));
 			level.sendParticles(ParticleTypes.SONIC_BOOM, point.x, point.y, point.z, 1, 0, 0, 0, 0);
 		}
-		level.playSound(player, BlockPos.containing(p.origin), SoundEvents.WARDEN_SONIC_BOOM,
-				SoundSource.PLAYERS, 2.0f, 1.0f);
+		level.playSound(null, BlockPos.containing(p.origin), SoundEvents.WARDEN_SONIC_BOOM,
+				SoundSource.PLAYERS, 3.0f, 1.0f);
+		// 兜底：监守者音效若被资源包/音量设置吞掉，再补一发高频的末影人传送音
+		level.playSound(null, BlockPos.containing(p.origin), SoundEvents.ENDERMAN_TELEPORT,
+				SoundSource.PLAYERS, 0.7f, 1.2f);
 
 		if (player == null) return;
 
