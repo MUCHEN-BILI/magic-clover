@@ -388,41 +388,11 @@ The idea comes from konwboj's classic mod *Magic Clover* (Forge, 1.6.2 – 1.12.
 
 ## 1.12.2
 
-幽匿音波加强：基础伤害 8→16，强化伤害 12→24；命中半径 1.5→2.5（强化 3.5）；射程 16→18（强化 24→26）。
+本版本包含最近几次的全部改动：
 
-**English:** Sculk Sonic Wave buffed: base damage 8→16, boosted 12→24; hit radius 1.5→2.5 (boosted 3.5); range 16→18 (boosted 24→26).
+- **回声幸运草**：右键开启 30 秒声纹感知，附近脚步与红石机械动静以**方位罗盘**提示（8 方位扇区 + 距离衰减 + 楼上楼下箭头），只给大致方向不标精确坐标，避免变成透视。
+- **三阶重锤幸运草**：左键攻击（和原版重锤一致），下落超过 1.5 格触发猛击，三阶下限极高且伤害随下落距离无软上限；统一 500 耐久，命中扣 1 点，潜行 + 副手重锤修复 50%；耐久耗尽改为低伤地面模式。
+- **幽匿音波**：修复监守者音效没声音的问题（改为全服广播并加大音量）。
+- **模组物品剔除**：智能默认修正，正常建筑模组不再整包误判为可疑。
 
-
-## 1.12.2 模组物品剔除
-
-新增玩家独立的模组物品筛选界面（按 I 或 `/cloverpouch filter` 打开）：搜索、分页、逐件勾选允许/剔除，带「可疑」分类。展示用/占位/调试类物品默认剔除，玩家可覆盖；按玩家保存到世界数据，TACZ 独立路径不受影响。
-
-**English:** Added a per-player mod item filter screen (I key or `/cloverpouch filter`) with search, paging, and per-item allow/block toggles. Suspicious/display items are blocked by default but can be overridden.
-
-
-## 1.12.2
-
-修复模组物品剔除界面在高 GUI 缩放下的一帧两次背景模糊崩溃，并让网格适配小屏幕。
-
-**English:** Fixed a double-blur crash in the mod item filter screen at high GUI scale and made the grid fit small screens.
-
-
-## 1.12.2
-
-修正模组物品剔除的智能默认：`prefab` 等正常建筑模组不再整包误判为可疑，只有 `items_displayed` 与明确 debug/test/dummy/placeholder 类物品默认剔除。
-
-**English:** Fixed the smart default of the mod item filter: normal building mods like `prefab` are no longer blanket-marked suspicious.
-
-
-## 1.12.2 三阶重锤幸运草
-
-三阶重锤草（铁/金/钻石+下界合金）登场：左键攻击，下落超过 1.5 格触发猛击，三阶下限极高且伤害随高度无软上限；统一 500 耐久，每次攻击消耗 1 点，潜行 + 副手重锤消耗 1 把重锤修复 50%；耐久耗尽不消失，改为固定低伤地面模式。
-
-**English:** Three-tier Mace Clover: right-click for height-scaled random smash damage with no soft cap on T3. Shared 500 durability, 1 per attack, sneak + offhand Mace restores 50%. At zero durability it switches to a weak ground mode instead of breaking.
-
-
-## 1.12.2 回声幸运草
-
-右键开启 30 秒声纹感知：附近生物脚步与红石机械动静以波纹脚印图标标记在世界坐标上，约 1.5 秒渐隐；视野外显示方向箭头。自己的脚步与手动破坏的方块不会触发。
-
-**English:** Echo Clover grants 30 seconds of sound sense. Nearby footsteps and redstone machinery appear as fading ripple icons at their world positions, with edge arrows for sounds behind you. Your own steps and hand-broken blocks are ignored.
+**English:** Echo Clover (30s sound sense with a directional compass), three-tier Mace Clover (left-click smash like vanilla), fixed Sonic Clover audio, and improved mod item filter defaults.
