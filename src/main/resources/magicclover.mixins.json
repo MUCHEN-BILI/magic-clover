@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "com.muchen.magicclover.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.14",
+  "mixins": [
+    "LevelBlockChangeMixin"
+  ],
+  "client": [],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

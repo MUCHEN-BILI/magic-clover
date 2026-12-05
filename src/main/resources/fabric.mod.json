@@ -30,5 +30,8 @@
   },
   "recommends": {
     "jei": "*"
-  }
+  },
+  "mixins": [
+    "magicclover.mixins.json"
+  ]
 }

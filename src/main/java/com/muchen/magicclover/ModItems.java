@@ -46,6 +46,9 @@ public final class ModItems {
 	/** 幽匿音波：右键蓄力后释放监守者式直线音波 */
 	public static final Item SONIC_CLOVER = register("sonic_clover", SonicCloverItem::new,
 			new Item.Properties());
+	/** 回声幸运草：右键 30 秒脚步/机械声纹感知 */
+	public static final Item ECHO_CLOVER = register("echo_clover", EchoCloverItem::new,
+			new Item.Properties());
 	/** 重锤幸运草：一阶（铁） */
 	public static final Item MACE_CLOVER_T1 = register("mace_clover_t1",
 			p -> new MaceCloverItem(p, MaceCloverItem.Tier.T1), new Item.Properties());
@@ -69,7 +72,7 @@ public final class ModItems {
 			BASIC_CLOVER, WOOD_CLOVER, COAL_CLOVER, COPPER_CLOVER, LAPIS_CLOVER, IRON_CLOVER,
 			GOLD_CLOVER, DIAMOND_CLOVER, EMERALD_CLOVER, NETHERITE_CLOVER,
 			MOD_CLOVER, MOB_CLOVER, WITHERED_CLOVER, MAGNET_CLOVER, SONIC_CLOVER,
-			MACE_CLOVER_T1, MACE_CLOVER_T2, MACE_CLOVER_T3,
+			MACE_CLOVER_T1, MACE_CLOVER_T2, MACE_CLOVER_T3, ECHO_CLOVER,
 			CLOVER_BUNDLE, LESSER_EVENT_POTION, EVENT_POTION
 	};
 

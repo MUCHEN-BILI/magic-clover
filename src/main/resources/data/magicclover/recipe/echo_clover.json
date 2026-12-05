@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NJN",
+    "JCJ",
+    "NJN"
+  ],
+  "key": {
+    "J": "minecraft:jukebox",
+    "C": "magicclover:basic_clover",
+    "N": "minecraft:note_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "magicclover:echo_clover"
+  }
+}

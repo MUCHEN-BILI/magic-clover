@@ -185,5 +185,9 @@
   "msg.magicclover.mace_clover.mode.ground": "地面模式",
   "msg.magicclover.mace_clover.mode.air": "空中模式",
   "msg.magicclover.mace_clover.repair.full": "§e[重锤草] §f耐久已满",
-  "msg.magicclover.mace_clover.repair": "§a[重锤草] §f用重锤修复了 %s 点耐久"
+  "msg.magicclover.mace_clover.repair": "§a[重锤草] §f用重锤修复了 %s 点耐久",
+  "item.magicclover.echo_clover": "回声幸运草",
+  "tooltip.magicclover.echo.usage": "§7右键：30 秒内感知周围的脚步与机械动静",
+  "tooltip.magicclover.echo.filter": "§8自己的脚步与手动破坏的方块不会被标记",
+  "msg.magicclover.echo.activated": "§b[回声草] §f声纹感知已开启 %s 秒"
 }

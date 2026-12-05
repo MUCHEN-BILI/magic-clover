@@ -7,6 +7,7 @@ import com.muchen.magicclover.event.EventMarkers;
 import com.muchen.magicclover.event.ArenaSystem;
 import com.muchen.magicclover.event.MagnetSiloSystem;
 import com.muchen.magicclover.event.SonicWaveSystem;
+import com.muchen.magicclover.event.FootstepEchoSystem;
 import com.muchen.magicclover.event.FateChoice;
 import com.muchen.magicclover.event.LootModifiers;
 import com.muchen.magicclover.event.MiningDrops;
@@ -78,6 +79,15 @@ public class MagicCloverMod implements ModInitializer {
 		ArenaSystem.register();
 		MagnetSiloSystem.register();
 		SonicWaveSystem.register();
+		FootstepEchoSystem.register();
+
+		// 玩家自己破坏的方块不算声源（回声草）
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register(
+				(level, player, pos, state, blockEntity) -> {
+					if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+						FootstepEchoSystem.markPlayerBlockAction(sp, pos);
+					}
+				});
 
 		// 命运抉择：两个真箱子的会话与结算
 		FateChoice.register();

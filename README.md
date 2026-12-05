@@ -95,3 +95,10 @@ python sync_intro.py
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+
+## 1.12.0 回声幸运草
+
+右键开启 30 秒声纹感知：附近生物脚步与红石机械动静以波纹脚印图标标记在世界坐标上，约 1.5 秒渐隐；视野外显示方向箭头。自己的脚步与手动破坏的方块不会触发。
+
+**English:** Echo Clover grants 30 seconds of sound sense. Nearby footsteps and redstone machinery appear as fading ripple icons at their world positions, with edge arrows for sounds behind you. Your own steps and hand-broken blocks are ignored.

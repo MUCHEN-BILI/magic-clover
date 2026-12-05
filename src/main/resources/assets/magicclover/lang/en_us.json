@@ -185,5 +185,9 @@
   "msg.magicclover.mace_clover.mode.ground": "ground mode",
   "msg.magicclover.mace_clover.mode.air": "air mode",
   "msg.magicclover.mace_clover.repair.full": "§e[Mace Clover] §fAlready fully repaired",
-  "msg.magicclover.mace_clover.repair": "§a[Mace Clover] §fRestored %s durability with a Mace"
+  "msg.magicclover.mace_clover.repair": "§a[Mace Clover] §fRestored %s durability with a Mace",
+  "item.magicclover.echo_clover": "Echo Clover",
+  "tooltip.magicclover.echo.usage": "§7Right-click: sense nearby footsteps and machinery for 30s",
+  "tooltip.magicclover.echo.filter": "§8Your own steps and hand-broken blocks are ignored",
+  "msg.magicclover.echo.activated": "§b[Echo Clover] §fSound sense active for %s seconds"
 }

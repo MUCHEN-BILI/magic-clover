@@ -14,6 +14,7 @@ public final class ModNetworking {
 
 	public static void registerPayloads() {
 		PayloadTypeRegistry.playC2S().register(OpenPouchPayload.TYPE, OpenPouchPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(FootstepPingPayload.TYPE, FootstepPingPayload.CODEC);
 
 		PayloadTypeRegistry.playC2S().register(OpenItemFilterPayload.TYPE, OpenItemFilterPayload.CODEC);
 		PayloadTypeRegistry.playS2C().register(SyncItemFilterPayload.TYPE, SyncItemFilterPayload.CODEC);

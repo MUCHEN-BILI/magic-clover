@@ -21,6 +21,7 @@ public class MagicCloverClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		EchoOverlay.register();
 		pouchKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
 				"key.magicclover.pouch",
 				InputConstants.Type.KEYSYM,
