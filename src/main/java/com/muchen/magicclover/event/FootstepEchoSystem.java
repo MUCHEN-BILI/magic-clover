@@ -38,8 +38,8 @@ public final class FootstepEchoSystem {
 	private static final Map<UUID, Long> ACTIVE = new HashMap<>();
 	/** 实体 → 上次记录的位置（用于位移检测） */
 	private static final Map<UUID, Vec3> LAST_POS = new HashMap<>();
-	/** 实体 → 上次发出声源的游戏刻（节流） */
-	private static final Map<UUID, Long> LAST_PING = new HashMap<>();
+	/** 实体 → 累积位移（走满一个步幅才发一次声源） */
+	private static final Map<UUID, Double> STEP_DIST = new HashMap<>();
 	/** 方块 → 上次发出声源的游戏刻（节流） */
 	private static final Map<BlockPos, Long> BLOCK_PING = new HashMap<>();
 	/** 玩家 → 自己刚动过的方块位置（排除自主破坏/放置） */
@@ -117,7 +117,6 @@ public final class FootstepEchoSystem {
 		}
 		// 清理过期节流记录（避免长期游玩内存增长）
 		if (now % 200L == 0L) {
-			LAST_PING.values().removeIf(t -> now - t > 200L);
 			BLOCK_PING.values().removeIf(t -> now - t > 200L);
 		}
 		if (ACTIVE.isEmpty()) {
@@ -143,12 +142,17 @@ public final class FootstepEchoSystem {
 				if (last == null) continue;
 
 				double moved = last.distanceTo(pos);
-				// 静步/静止不触发；1 tick 内移动超过 0.035 格才算脚步
-				if (moved < 0.035) continue;
-				Long lastPing = LAST_PING.get(entity.getUUID());
-				if (lastPing != null && now - lastPing < 12L) continue; // 0.6 秒节流
-				LAST_PING.put(entity.getUUID(), now);
-				send(player, pos.x, pos.y + entity.getBbHeight() * 0.5, pos.z, 0);
+				// 静步/静止不触发
+				if (moved < 0.02) continue;
+				// 累积位移到一个"步幅"才发一次声源——像真实脚步的节奏，
+				// 避免固定节流导致图标出现在实体旧位置（又准又不准的根源）
+				double walked = STEP_DIST.getOrDefault(entity.getUUID(), 0.0) + moved;
+				if (walked < 1.2) {
+					STEP_DIST.put(entity.getUUID(), walked);
+					continue;
+				}
+				STEP_DIST.put(entity.getUUID(), 0.0);
+				send(player, last.x, last.y + entity.getBbHeight() * 0.5, last.z, 0);
 			}
 		}
 	}
@@ -161,7 +165,7 @@ public final class FootstepEchoSystem {
 	public static void clear() {
 		ACTIVE.clear();
 		LAST_POS.clear();
-		LAST_PING.clear();
+		STEP_DIST.clear();
 		BLOCK_PING.clear();
 		PLAYER_ACTION.clear();
 	}
